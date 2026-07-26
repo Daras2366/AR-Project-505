@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QCARConfig>
+  <Tracking>
+    <ImageTarget name="FuelFeedPump" size="10.000000 16.069246" />
+    <ImageTarget name="OilPump" size="10.000000 16.247423" />
+    <ImageTarget name="Supercharger" size="10.000000 16.340956" />
+  </Tracking>
+</QCARConfig>
