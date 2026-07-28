@@ -5,6 +5,14 @@ public class AssemblyManager : MonoBehaviour {
     public TMP_Text stepText;
     public TMP_Text instructionText;
 
+    public GameObject startPanel;
+    public GameObject instructionPanel;
+
+    public ToolHighlighter socketWrench;
+    public ToolHighlighter screwdriver;
+    public ToolHighlighter gearPuller;
+    public ToolHighlighter flashlight;
+
     private int currentStep = 0;
 
     string[] steps = {
@@ -19,8 +27,10 @@ public class AssemblyManager : MonoBehaviour {
         "Instruction:\nReassemble Oil Pump\n\nTool:\nSocket Wrench\n\nTool Size:\n13 mm"
     };
 
-    void Start()  {
-        UpdateUI();
+    void Start()
+    {
+        startPanel.SetActive(true);
+        instructionPanel.SetActive(false);
     }
 
     public void NextStep() {
@@ -30,15 +40,51 @@ public class AssemblyManager : MonoBehaviour {
         }
     }
 
-    public void PreviousStep() {
-        if(currentStep > 0) {
-            currentStep--;
-            UpdateUI();
-        }
+    public void StartProcedure()
+    {
+        startPanel.SetActive(false);
+        instructionPanel.SetActive(true);
+
+        currentStep = 0;
+        UpdateUI();
     }
 
-    void UpdateUI() {
+    void ResetHighlights()
+    {
+        socketWrench.RemoveHighlight();
+        screwdriver.RemoveHighlight();
+        gearPuller.RemoveHighlight();
+        flashlight.RemoveHighlight();
+    }
+
+    void UpdateUI()
+    {
         stepText.text = "Step " + (currentStep + 1) + " / " + steps.Length;
         instructionText.text = steps[currentStep];
+
+        ResetHighlights();
+
+        switch (currentStep)
+        {
+            case 0:
+                socketWrench.Highlight();
+                break;
+
+            case 1:
+                screwdriver.Highlight();
+                break;
+
+            case 2:
+                gearPuller.Highlight();
+                break;
+
+            case 3:
+                flashlight.Highlight();
+                break;
+
+            case 4:
+                socketWrench.Highlight();
+                break;
+        }
     }
 }

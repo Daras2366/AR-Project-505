@@ -6,6 +6,17 @@ public class FuelPumpAssemblyManager : MonoBehaviour
     public TMP_Text stepText;
     public TMP_Text instructionText;
 
+    public GameObject startPanel;
+    public GameObject instructionPanel;
+
+    public ToolHighlighter screwdriver;
+    public ToolHighlighter spanner;
+    public ToolHighlighter wrench;
+    public ToolHighlighter hammer;
+    public ToolHighlighter paperTowel;
+    public ToolHighlighter pliers;
+    public ToolHighlighter vernierCalliper;
+
     private int currentStep = 0;
 
     string[] steps =
@@ -29,7 +40,8 @@ public class FuelPumpAssemblyManager : MonoBehaviour
 
     void Start()
     {
-        UpdateUI();
+        startPanel.SetActive(true);
+        instructionPanel.SetActive(false);
     }
 
     public void NextStep()
@@ -50,9 +62,62 @@ public class FuelPumpAssemblyManager : MonoBehaviour
         }
     }
 
+    public void StartProcedure()
+    {
+        startPanel.SetActive(false);
+        instructionPanel.SetActive(true);
+
+        currentStep = 0;
+        UpdateUI();
+    }
+
+    void ResetHighlights()
+    {
+        screwdriver.RemoveHighlight();
+        spanner.RemoveHighlight();
+        wrench.RemoveHighlight();
+        hammer.RemoveHighlight();
+        paperTowel.RemoveHighlight();
+        pliers.RemoveHighlight();
+        vernierCalliper.RemoveHighlight();
+    }
+
     void UpdateUI()
     {
         stepText.text = "Step " + (currentStep + 1) + " / " + steps.Length;
         instructionText.text = steps[currentStep];
+
+        ResetHighlights();
+
+        switch (currentStep)
+        {
+            case 0:
+                paperTowel.Highlight();
+                break;
+
+            case 1:
+                spanner.Highlight();
+                break;
+
+            case 2:
+                wrench.Highlight();
+                break;
+
+            case 3:
+                screwdriver.Highlight();
+                break;
+
+            case 4:
+                pliers.Highlight();
+                break;
+
+            case 5:
+                hammer.Highlight();
+                break;
+
+            case 6:
+                vernierCalliper.Highlight();
+                break;
+        }
     }
 }
