@@ -256,52 +256,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 14943653}
   m_CullTransparentMesh: 1
---- !u!1 &91191315
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 91191316}
-  - component: {fileID: 91191317}
-  m_Layer: 0
-  m_Name: AssemblyManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &91191316
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 91191315}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.52211, y: 0, z: -0.20266986}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1865771790}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &91191317
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 91191315}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d216974ef453564b8236b38b6e197dc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AssemblyManager
-  stepText: {fileID: 249187925}
-  instructionText: {fileID: 682474776}
 --- !u!1 &119014298
 GameObject:
   m_ObjectHideFlags: 0
@@ -477,7 +431,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Step 1/5
+  m_text: Step 1/8
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ff7b6d87aafe41044afdeaa28e001b1c, type: 2}
   m_sharedMaterial: {fileID: 1323160074965932221, guid: ff7b6d87aafe41044afdeaa28e001b1c, type: 2}
@@ -748,6 +702,7 @@ Transform:
   - {fileID: 1044391601}
   - {fileID: 1153183238}
   - {fileID: 1791059007}
+  - {fileID: 1796746415}
   m_Father: {fileID: 1865771790}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &568738299
@@ -887,6 +842,52 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &621077485
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 621077486}
+  - component: {fileID: 621077487}
+  m_Layer: 0
+  m_Name: FuelPumpAssemblyManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &621077486
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 621077485}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1865771790}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &621077487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 621077485}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9d4872b5fa55c145842d1bff69bf880, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FuelPumpAssemblyManager
+  stepText: {fileID: 249187925}
+  instructionText: {fileID: 682474776}
 --- !u!1 &682474775
 GameObject:
   m_ObjectHideFlags: 0
@@ -927,18 +928,18 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Instruction:
 
-    Remove Cover Bolts
+    Clean the exterior of the fuel feed pump using a paper
+    towel.
 
 
     Tool:
 
-    Socket Wrench
+    Paper Towel
 
 
-    Tool
-    Size:
+    Tool Size:
 
-    13 mm'
+    -'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3fac27b85b0574243b60750a18115ea2, type: 2}
   m_sharedMaterial: {fileID: -6714629594157608613, guid: 3fac27b85b0574243b60750a18115ea2, type: 2}
@@ -965,12 +966,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 35
-  m_fontSizeBase: 35
+  m_fontSize: 33.75
+  m_fontSizeBase: 34
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 32
+  m_fontSizeMax: 35
   m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 1024
@@ -1034,8 +1035,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 15, y: -450}
-  m_SizeDelta: {x: 400, y: 150}
+  m_AnchoredPosition: {x: 15, y: -110}
+  m_SizeDelta: {x: 470, y: 500}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &705507993
 GameObject:
@@ -1494,7 +1495,7 @@ GameObject:
   - component: {fileID: 948206062}
   - component: {fileID: 948206061}
   m_Layer: 0
-  m_Name: AssemblyManager
+  m_Name: AssemblyManagerOilPump
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2261,8 +2262,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 91191317}
-        m_TargetAssemblyTypeName: AssemblyManager, Assembly-CSharp
+      - m_Target: {fileID: 621077487}
+        m_TargetAssemblyTypeName: FuelPumpAssemblyManager, Assembly-CSharp
         m_MethodName: NextStep
         m_Mode: 1
         m_Arguments:
@@ -3059,11 +3060,11 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 500180976}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 954f7f60bde13494db7ffe3c5110cb95, type: 3}
       propertyPath: m_LocalScale.x
-      value: 4000
+      value: 4000.0005
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 954f7f60bde13494db7ffe3c5110cb95, type: 3}
       propertyPath: m_LocalScale.y
@@ -3075,7 +3076,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 954f7f60bde13494db7ffe3c5110cb95, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 12.3
+      value: 12.68
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 954f7f60bde13494db7ffe3c5110cb95, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3083,7 +3084,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 954f7f60bde13494db7ffe3c5110cb95, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -5.96
+      value: -3.03
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 954f7f60bde13494db7ffe3c5110cb95, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3123,7 +3124,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4436805663696350335, guid: 954f7f60bde13494db7ffe3c5110cb95, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.00084061164
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4436805663696350335, guid: 954f7f60bde13494db7ffe3c5110cb95, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3162,6 +3163,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 954f7f60bde13494db7ffe3c5110cb95, type: 3}
+--- !u!4 &1796746415 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 954f7f60bde13494db7ffe3c5110cb95, type: 3}
+  m_PrefabInstance: {fileID: 1796746414}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1820655155
 GameObject:
   m_ObjectHideFlags: 0
@@ -3310,7 +3316,7 @@ GameObject:
   - component: {fileID: 1865771790}
   - component: {fileID: 1865771789}
   - component: {fileID: 1865771788}
-  - component: {fileID: 1865771787}
+  - component: {fileID: 1865771791}
   m_Layer: 0
   m_Name: FuelFeedPumpTarget
   m_TagString: Untagged
@@ -3318,25 +3324,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1865771787
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1865771786}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 1778676317, guid: 8a9a760f95896c34689febc965510927, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
-  mObserverBehaviour: {fileID: 1865771789}
-  mHiddenRoot: {fileID: 0}
-  mTargetName: FuelFeedPump
-  mDatasetName: Vuforia/EngineDatabase.xml
-  mCastedBehaviour: {fileID: 1865771789}
-  mMeshFilter: {fileID: 0}
-  mMeshRenderer: {fileID: 0}
 --- !u!114 &1865771788
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3407,7 +3394,7 @@ MonoBehaviour:
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 0
-  mPreview: {fileID: 1865771787}
+  mPreview: {fileID: 1865771791}
 --- !u!4 &1865771790
 Transform:
   m_ObjectHideFlags: 0
@@ -3424,10 +3411,29 @@ Transform:
   - {fileID: 1092899546}
   - {fileID: 500180976}
   - {fileID: 2055138311}
-  - {fileID: 91191316}
   - {fileID: 1133126951}
+  - {fileID: 621077486}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1865771791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1865771786}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1778676317, guid: 8a9a760f95896c34689febc965510927, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Vuforia.Unity.Engine.dll::Vuforia.ImageTargetPreview
+  mObserverBehaviour: {fileID: 1865771789}
+  mHiddenRoot: {fileID: 0}
+  mTargetName: FuelFeedPump
+  mDatasetName: Vuforia/EngineDatabase.xml
+  mCastedBehaviour: {fileID: 1865771789}
+  mMeshFilter: {fileID: 0}
+  mMeshRenderer: {fileID: 0}
 --- !u!1 &1939558179
 GameObject:
   m_ObjectHideFlags: 0
@@ -4004,8 +4010,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 91191317}
-        m_TargetAssemblyTypeName: AssemblyManager, Assembly-CSharp
+      - m_Target: {fileID: 621077487}
+        m_TargetAssemblyTypeName: FuelPumpAssemblyManager, Assembly-CSharp
         m_MethodName: PreviousStep
         m_Mode: 1
         m_Arguments:
@@ -4136,4 +4142,3 @@ SceneRoots:
   - {fileID: 1128167406}
   - {fileID: 1939558183}
   - {fileID: 1865771790}
-  - {fileID: 1796746414}

@@ -1,15 +1,13 @@
 using UnityEngine;
 using TMPro;
 
-public class AssemblyManager : MonoBehaviour
-{
+public class AssemblyManager : MonoBehaviour {
     public TMP_Text stepText;
     public TMP_Text instructionText;
 
     private int currentStep = 0;
 
-    string[] steps =
-    {
+    string[] steps = {
         "Instruction:\nRemove Cover Bolts\n\nTool:\nSocket Wrench\n\nTool Size:\n13 mm",
 
         "Instruction:\nRemove Front Cover\n\nTool:\nFlat Screwdriver\n\nTool Size:\nMedium",
@@ -21,31 +19,25 @@ public class AssemblyManager : MonoBehaviour
         "Instruction:\nReassemble Oil Pump\n\nTool:\nSocket Wrench\n\nTool Size:\n13 mm"
     };
 
-    void Start()
-    {
+    void Start()  {
         UpdateUI();
     }
 
-    public void NextStep()
-    {
-        if (currentStep < steps.Length - 1)
-        {
+    public void NextStep() {
+        if (currentStep < steps.Length - 1) {
             currentStep++;
             UpdateUI();
         }
     }
 
-    public void PreviousStep()
-    {
-        if(currentStep > 0)
-        {
+    public void PreviousStep() {
+        if(currentStep > 0) {
             currentStep--;
             UpdateUI();
         }
     }
 
-    void UpdateUI()
-    {
+    void UpdateUI() {
         stepText.text = "Step " + (currentStep + 1) + " / " + steps.Length;
         instructionText.text = steps[currentStep];
     }
