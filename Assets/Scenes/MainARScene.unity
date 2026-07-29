@@ -443,6 +443,8 @@ GameObject:
   - component: {fileID: 173936552}
   - component: {fileID: 173936554}
   - component: {fileID: 173936553}
+  - component: {fileID: 173936556}
+  - component: {fileID: 173936555}
   m_Layer: 0
   m_Name: StartPanel
   m_TagString: Untagged
@@ -510,6 +512,31 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 173936551}
   m_CullTransparentMesh: 1
+--- !u!114 &173936555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 173936551}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7bca07644f52534a806ea31626b4cc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CanvasGroupFader
+  fadeDuration: 0.3
+--- !u!225 &173936556
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 173936551}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &187077922
 GameObject:
   m_ObjectHideFlags: 0
@@ -820,6 +847,7 @@ GameObject:
   - component: {fileID: 240731900}
   - component: {fileID: 240731899}
   - component: {fileID: 240731902}
+  - component: {fileID: 240731903}
   m_Layer: 0
   m_Name: SuperchargerTarget
   m_TagString: Untagged
@@ -897,7 +925,7 @@ MonoBehaviour:
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 0
-  mPreview: {fileID: 240731902}
+  mPreview: {fileID: 240731903}
 --- !u!4 &240731901
 Transform:
   m_ObjectHideFlags: 0
@@ -917,6 +945,18 @@ Transform:
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &240731902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 240731897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dedae5ec305c8034da042f396f703955, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MarkerTrackingHandler
+--- !u!114 &240731903
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1192,7 +1232,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -1208,7 +1248,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!1001 &335088637
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1309,7 +1349,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!114 &335088641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1324,7 +1364,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -1720,6 +1760,8 @@ GameObject:
   - component: {fileID: 410250080}
   - component: {fileID: 410250082}
   - component: {fileID: 410250081}
+  - component: {fileID: 410250084}
+  - component: {fileID: 410250083}
   m_Layer: 0
   m_Name: InstructionPanel
   m_TagString: Untagged
@@ -1788,6 +1830,31 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 410250079}
   m_CullTransparentMesh: 1
+--- !u!114 &410250083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 410250079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7bca07644f52534a806ea31626b4cc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CanvasGroupFader
+  fadeDuration: 0.3
+--- !u!225 &410250084
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 410250079}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1001 &449079754
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2212,7 +2279,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -2228,7 +2295,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!1 &588707566
 GameObject:
   m_ObjectHideFlags: 0
@@ -2664,7 +2731,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -2680,7 +2747,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!1001 &642930436
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3428,7 +3495,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -3444,7 +3511,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!1 &726327226
 GameObject:
   m_ObjectHideFlags: 0
@@ -3993,6 +4060,109 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1052998303
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1052998304}
+  - component: {fileID: 1052998306}
+  - component: {fileID: 1052998305}
+  - component: {fileID: 1052998308}
+  - component: {fileID: 1052998307}
+  m_Layer: 0
+  m_Name: StatusPanel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1052998304
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1052998303}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1246281625}
+  m_Father: {fileID: 2134303575}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1052998305
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1052998303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.15686275, g: 0.15686275, b: 0.15686275, a: 0.47058824}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1052998306
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1052998303}
+  m_CullTransparentMesh: 1
+--- !u!114 &1052998307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1052998303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7bca07644f52534a806ea31626b4cc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CanvasGroupFader
+  fadeDuration: 0.3
+--- !u!225 &1052998308
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1052998303}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1076467003 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f02e829b9b0e13f42b1fe552a52c3974, type: 3}
@@ -4017,7 +4187,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -4033,7 +4203,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!1 &1092038319
 GameObject:
   m_ObjectHideFlags: 0
@@ -4287,7 +4457,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!114 &1106973686
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4302,7 +4472,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -4621,7 +4791,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!114 &1153183242
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4636,7 +4806,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -4790,7 +4960,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!114 &1189762171
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4805,7 +4975,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -4906,7 +5076,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!114 &1209580900
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4921,7 +5091,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -5028,6 +5198,145 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!1 &1246281622
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1246281625}
+  - component: {fileID: 1246281624}
+  - component: {fileID: 1246281623}
+  m_Layer: 0
+  m_Name: StatusText
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1246281623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1246281622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: 'Point your camera at a marker
+
+    to begin the AR experience.'
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 3fac27b85b0574243b60750a18115ea2, type: 2}
+  m_sharedMaterial: {fileID: -6714629594157608613, guid: 3fac27b85b0574243b60750a18115ea2, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 35
+  m_fontSizeBase: 34
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 32
+  m_fontSizeMax: 35
+  m_fontStyle: 0
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 1024
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1246281624
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1246281622}
+  m_CullTransparentMesh: 1
+--- !u!224 &1246281625
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1246281622}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1052998304}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 100}
+  m_SizeDelta: {x: 470, y: 500}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1330155285
 GameObject:
   m_ObjectHideFlags: 0
@@ -5160,7 +5469,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!114 &1358934536
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5175,7 +5484,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -5603,7 +5912,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!114 &1429104027
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5618,7 +5927,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -5754,14 +6063,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1439561680}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -5777,7 +6086,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!1 &1492129370
 GameObject:
   m_ObjectHideFlags: 0
@@ -5972,7 +6281,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SUPERCHARGER OVERHAUL
+  m_text: FUEL FEED PUMP OVERHAUL
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ff7b6d87aafe41044afdeaa28e001b1c, type: 2}
   m_sharedMaterial: {fileID: 1323160074965932221, guid: ff7b6d87aafe41044afdeaa28e001b1c, type: 2}
@@ -6063,6 +6372,8 @@ GameObject:
   - component: {fileID: 1511461837}
   - component: {fileID: 1511461839}
   - component: {fileID: 1511461838}
+  - component: {fileID: 1511461841}
+  - component: {fileID: 1511461840}
   m_Layer: 0
   m_Name: InstructionPanel
   m_TagString: Untagged
@@ -6131,6 +6442,31 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1511461836}
   m_CullTransparentMesh: 1
+--- !u!114 &1511461840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1511461836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7bca07644f52534a806ea31626b4cc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CanvasGroupFader
+  fadeDuration: 0.3
+--- !u!225 &1511461841
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1511461836}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1517397620
 GameObject:
   m_ObjectHideFlags: 0
@@ -6325,7 +6661,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SUPERCHARGER OVERHAUL
+  m_text: OIL PUMP OVERHAUL
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ff7b6d87aafe41044afdeaa28e001b1c, type: 2}
   m_sharedMaterial: {fileID: 1323160074965932221, guid: ff7b6d87aafe41044afdeaa28e001b1c, type: 2}
@@ -6553,6 +6889,8 @@ GameObject:
   - component: {fileID: 1558489317}
   - component: {fileID: 1558489319}
   - component: {fileID: 1558489318}
+  - component: {fileID: 1558489321}
+  - component: {fileID: 1558489320}
   m_Layer: 0
   m_Name: StartPanel
   m_TagString: Untagged
@@ -6620,6 +6958,31 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1558489316}
   m_CullTransparentMesh: 1
+--- !u!114 &1558489320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1558489316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7bca07644f52534a806ea31626b4cc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CanvasGroupFader
+  fadeDuration: 0.3
+--- !u!225 &1558489321
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1558489316}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1577749883 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f02e829b9b0e13f42b1fe552a52c3974, type: 3}
@@ -6785,7 +7148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!114 &1600812348
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6800,7 +7163,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -6815,6 +7178,9 @@ GameObject:
   - component: {fileID: 1606552210}
   - component: {fileID: 1606552212}
   - component: {fileID: 1606552211}
+  - component: {fileID: 1606552215}
+  - component: {fileID: 1606552214}
+  - component: {fileID: 1606552213}
   m_Layer: 0
   m_Name: StartPanel
   m_TagString: Untagged
@@ -6882,6 +7248,53 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1606552209}
   m_CullTransparentMesh: 1
+--- !u!114 &1606552213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1606552209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7bca07644f52534a806ea31626b4cc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CanvasGroupFader
+  fadeDuration: 0.3
+--- !u!225 &1606552214
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1606552209}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!95 &1606552215
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1606552209}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 26781b4fb4b811543932d5b676e6f071, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1610775645 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 25736cfaf003e5e49964ca9778c19241, type: 3}
@@ -6899,7 +7312,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!114 &1610775647
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6914,7 +7327,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -6929,6 +7342,8 @@ GameObject:
   - component: {fileID: 1625360153}
   - component: {fileID: 1625360155}
   - component: {fileID: 1625360154}
+  - component: {fileID: 1625360157}
+  - component: {fileID: 1625360156}
   m_Layer: 0
   m_Name: InstructionPanel
   m_TagString: Untagged
@@ -6997,6 +7412,31 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1625360152}
   m_CullTransparentMesh: 1
+--- !u!114 &1625360156
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1625360152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7bca07644f52534a806ea31626b4cc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CanvasGroupFader
+  fadeDuration: 0.3
+--- !u!225 &1625360157
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1625360152}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1706647389
 GameObject:
   m_ObjectHideFlags: 0
@@ -7359,7 +7799,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!114 &1725505248
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7374,7 +7814,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -7395,7 +7835,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!114 &1749865026
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7410,7 +7850,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -7524,7 +7964,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -7540,7 +7980,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!1001 &1796746414
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7810,6 +8250,7 @@ GameObject:
   - component: {fileID: 1865771789}
   - component: {fileID: 1865771788}
   - component: {fileID: 1865771791}
+  - component: {fileID: 1865771792}
   m_Layer: 0
   m_Name: FuelFeedPumpTarget
   m_TagString: Untagged
@@ -7887,7 +8328,7 @@ MonoBehaviour:
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 0
-  mPreview: {fileID: 1865771791}
+  mPreview: {fileID: 1865771792}
 --- !u!4 &1865771790
 Transform:
   m_ObjectHideFlags: 0
@@ -7907,6 +8348,18 @@ Transform:
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1865771791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1865771786}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dedae5ec305c8034da042f396f703955, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MarkerTrackingHandler
+--- !u!114 &1865771792
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8074,6 +8527,7 @@ GameObject:
   - component: {fileID: 1939558182}
   - component: {fileID: 1939558181}
   - component: {fileID: 1939558184}
+  - component: {fileID: 1939558185}
   m_Layer: 0
   m_Name: OilPumpTarget
   m_TagString: Untagged
@@ -8151,7 +8605,7 @@ MonoBehaviour:
   mMotionHint: 1
   mTrackingOptimization: 0
   mTrackingOptimizationNeedsUpgrade: 0
-  mPreview: {fileID: 1939558184}
+  mPreview: {fileID: 1939558185}
 --- !u!4 &1939558183
 Transform:
   m_ObjectHideFlags: 0
@@ -8171,6 +8625,18 @@ Transform:
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1939558184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1939558179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dedae5ec305c8034da042f396f703955, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MarkerTrackingHandler
+--- !u!114 &1939558185
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8363,7 +8829,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -8379,7 +8845,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!1 &2004703763
 GameObject:
   m_ObjectHideFlags: 0
@@ -8536,7 +9002,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -8552,7 +9018,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!1001 &2023002286
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8650,7 +9116,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!114 &2023002290
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8665,7 +9131,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -8761,7 +9227,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!114 &2068005486
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8776,7 +9242,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -8877,7 +9343,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!114 &2089364790
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8892,7 +9358,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -9046,7 +9512,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!114 &2123584744
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9061,10 +9527,127 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 0
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!1 &2134303570
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2134303575}
+  - component: {fileID: 2134303574}
+  - component: {fileID: 2134303573}
+  - component: {fileID: 2134303572}
+  - component: {fileID: 2134303571}
+  m_Layer: 0
+  m_Name: GlobalCanvas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2134303571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2134303570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 354fe566258bae04394ecee145dcd41d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrackingUIManager
+  statusPanel: {fileID: 1052998303}
+  statusText: {fileID: 1246281623}
+--- !u!114 &2134303572
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2134303570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &2134303573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2134303570}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 1
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 1080, y: 1920}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0.5
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &2134303574
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2134303570}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 25
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
+--- !u!224 &2134303575
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2134303570}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1052998304}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1001 &2141737158
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9159,7 +9742,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Outline
   outlineMode: 1
   outlineColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  outlineWidth: 5
+  outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -9175,7 +9758,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1894e7d7eb8b9724b88f3b891cdac5ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ToolHighlighter
-  highlightScale: 1.15
+  highlightScale: 1.25
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -9183,6 +9766,7 @@ SceneRoots:
   - {fileID: 705507995}
   - {fileID: 1128167406}
   - {fileID: 956014491}
+  - {fileID: 2134303575}
   - {fileID: 1939558183}
   - {fileID: 1865771790}
   - {fileID: 240731901}

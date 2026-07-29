@@ -1,7 +1,12 @@
 using UnityEngine;
 using TMPro;
+using System.Collections;
 
-public class AssemblyManager : MonoBehaviour {
+public class AssemblyManager : MonoBehaviour 
+{
+    private CanvasGroupFader startFader;
+    private CanvasGroupFader instructionFader;
+
     public TMP_Text stepText;
     public TMP_Text instructionText;
 
@@ -44,8 +49,13 @@ public class AssemblyManager : MonoBehaviour {
 
     void Start()
     {
-        startPanel.SetActive(true);
+        startFader = startPanel.GetComponent<CanvasGroupFader>();
+        instructionFader = instructionPanel.GetComponent<CanvasGroupFader>();
+
         instructionPanel.SetActive(false);
+        startPanel.SetActive(true);
+
+        startFader.FadeIn();
     }
 
     public void NextStep() {
@@ -55,10 +65,29 @@ public class AssemblyManager : MonoBehaviour {
         }
     }
 
+    public void PreviousStep()
+    {
+        if (currentStep > 0)
+        {
+            currentStep--;
+            UpdateUI();
+        }
+    }
+
     public void StartProcedure()
     {
-        startPanel.SetActive(false);
+        StartCoroutine(BeginProcedure());
+    }
+
+    IEnumerator BeginProcedure()
+    {
+        startFader.FadeOut();
+
+        yield return new WaitForSeconds(0.3f);
+
         instructionPanel.SetActive(true);
+
+        instructionFader.FadeIn();
 
         currentStep = 0;
         UpdateUI();
