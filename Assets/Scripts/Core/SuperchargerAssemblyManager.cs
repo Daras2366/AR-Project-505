@@ -1,18 +1,7 @@
 using UnityEngine;
-using TMPro;
-using System.Collections;
 
-public class SuperchargerAssemblyManager : MonoBehaviour
+public class SuperchargerAssemblyManager : AssemblyProcedureManager
 {
-    private CanvasGroupFader startFader;
-    private CanvasGroupFader instructionFader;
-
-    public TMP_Text stepText;
-    public TMP_Text instructionText;
-
-    public GameObject startPanel;
-    public GameObject instructionPanel;
-
     public ToolHighlighter screwdriver;
     public ToolHighlighter spanner;
     public ToolHighlighter mallet;
@@ -23,9 +12,7 @@ public class SuperchargerAssemblyManager : MonoBehaviour
     public ToolHighlighter magnifyingGlass;
     public ToolHighlighter greaseCan;
 
-    private int currentStep = 0;
-
-    string[] steps =
+    private static readonly string[] steps =
     {
         "Instruction:\nClean the exterior of the supercharger before dismantling.\n\nTool:\nPaper Towel\n\nTool Size:\n-",
 
@@ -48,75 +35,16 @@ public class SuperchargerAssemblyManager : MonoBehaviour
         "Supercharger Overhaul Completed Successfully!\n\nThe housing, rotor, bearings, and clearances have been inspected and the supercharger has been reassembled successfully."
     };
 
-    void Start()
+    protected override string[] Steps => steps;
+
+    protected override ToolHighlighter[] ProcedureTools => new[]
     {
-        startFader = startPanel.GetComponent<CanvasGroupFader>();
-        instructionFader = instructionPanel.GetComponent<CanvasGroupFader>();
+        screwdriver, spanner, mallet, paperTowel, pliers, vernierCalliper, feelerGauge, magnifyingGlass, greaseCan
+    };
 
-        instructionPanel.SetActive(false);
-        startPanel.SetActive(true);
-
-        startFader.FadeIn();
-    }
-
-    public void NextStep()
+    protected override void HighlightToolForStep(int stepIndex)
     {
-        if (currentStep < steps.Length - 1)
-        {
-            currentStep++;
-            UpdateUI();
-        }
-    }
-
-    public void PreviousStep()
-    {
-        if (currentStep > 0)
-        {
-            currentStep--;
-            UpdateUI();
-        }
-    }
-
-    public void StartProcedure()
-    {
-        StartCoroutine(BeginProcedure());
-    }
-
-    IEnumerator BeginProcedure()
-    {
-        startFader.FadeOut();
-
-        yield return new WaitForSeconds(0.3f);
-
-        instructionPanel.SetActive(true);
-
-        instructionFader.FadeIn();
-
-        currentStep = 0;
-        UpdateUI();
-    }
-
-    void ResetHighlights()
-    {
-        screwdriver.RemoveHighlight();
-        spanner.RemoveHighlight();
-        mallet.RemoveHighlight();
-        paperTowel.RemoveHighlight();
-        pliers.RemoveHighlight();
-        vernierCalliper.RemoveHighlight();
-        feelerGauge.RemoveHighlight();
-        magnifyingGlass.RemoveHighlight();
-        greaseCan.RemoveHighlight();
-    }
-
-    void UpdateUI()
-    {
-        stepText.text = "Step " + (currentStep + 1) + " / " + steps.Length;
-        instructionText.text = steps[currentStep];
-
-        ResetHighlights();
-
-        switch (currentStep)
+        switch (stepIndex)
         {
             case 0:
                 paperTowel.Highlight();

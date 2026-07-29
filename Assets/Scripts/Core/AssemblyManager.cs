@@ -2,16 +2,8 @@ using UnityEngine;
 using TMPro;
 using System.Collections;
 
-public class AssemblyManager : MonoBehaviour 
+public class AssemblyManager : AssemblyProcedureManager
 {
-    private CanvasGroupFader startFader;
-    private CanvasGroupFader instructionFader;
-
-    public TMP_Text stepText;
-    public TMP_Text instructionText;
-
-    public GameObject startPanel;
-    public GameObject instructionPanel;
     public GameObject inspectionPanel;
 
     public GameObject startScanButton;
@@ -30,9 +22,7 @@ public class AssemblyManager : MonoBehaviour
     public ToolHighlighter flashlight;
     public ToolHighlighter greaseCan;
 
-    private int currentStep = 0;
-
-    string[] steps =
+    private static readonly string[] steps =
     {
         "Instruction:\nClean the exterior of the oil pump before dismantling.\n\nTool:\nPaper Towel\n\nTool Size:\n-",
 
@@ -55,90 +45,27 @@ public class AssemblyManager : MonoBehaviour
         "Oil Pump Overhaul Completed Successfully!\n\nThe oil pump has been dismantled, inspected, measured, lubricated, and reassembled successfully."
     };
 
-    void Start()
+    protected override void Start()
     {
-        startFader = startPanel.GetComponent<CanvasGroupFader>();
-        instructionFader = instructionPanel.GetComponent<CanvasGroupFader>();
+        base.Start();
 
-        instructionPanel.SetActive(false);
         inspectionPanel.SetActive(false);
-
         gear.SetActive(false);
-
         continueButton.SetActive(false);
         startScanButton.SetActive(true);
-
         inspectionStatusText.text = "Status\n\nWaiting for scan...";
-
-        startPanel.SetActive(true);
-
-        startFader.FadeIn();
     }
 
-    public void NextStep()
+    protected override string[] Steps => steps;
+
+    protected override ToolHighlighter[] ProcedureTools => new[]
     {
-        if (currentStep < steps.Length - 1)
-        {
-            currentStep++;
+        socketWrench, screwdriver, pliers, paperTowel, feelerGauge, vernierCalliper, flashlight, greaseCan
+    };
 
-            if (currentStep == 6)
-            {
-                ShowInspection();
-                return;
-            }
-
-            UpdateUI();
-        }
-    }
-
-    public void PreviousStep()
+    protected override void HighlightToolForStep(int stepIndex)
     {
-        if (currentStep > 0)
-        {
-            currentStep--;
-            UpdateUI();
-        }
-    }
-
-    public void StartProcedure()
-    {
-        StartCoroutine(BeginProcedure());
-    }
-
-    IEnumerator BeginProcedure()
-    {
-        startFader.FadeOut();
-
-        yield return new WaitForSeconds(0.3f);
-
-        instructionPanel.SetActive(true);
-
-        instructionFader.FadeIn();
-
-        currentStep = 0;
-        UpdateUI();
-    }
-
-    void ResetHighlights()
-    {
-        socketWrench.RemoveHighlight();
-        screwdriver.RemoveHighlight();
-        pliers.RemoveHighlight();
-        paperTowel.RemoveHighlight();
-        feelerGauge.RemoveHighlight();
-        vernierCalliper.RemoveHighlight();
-        flashlight.RemoveHighlight();
-        greaseCan.RemoveHighlight();
-    }
-
-    void UpdateUI()
-    {
-        stepText.text = "Step " + (currentStep + 1) + " / " + steps.Length;
-        instructionText.text = steps[currentStep];
-
-        ResetHighlights();
-
-        switch(currentStep)
+        switch(stepIndex)
         {
             case 0:
                 paperTowel.Highlight();
@@ -176,6 +103,17 @@ public class AssemblyManager : MonoBehaviour
                 socketWrench.Highlight();
                 break;
         }
+    }
+
+    protected override bool HandleStepEntered(int stepIndex)
+    {
+        if (stepIndex != 6)
+        {
+            return false;
+        }
+
+        ShowInspection();
+        return true;
     }
 
     public void StartAIScan()
