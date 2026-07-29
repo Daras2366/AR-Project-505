@@ -12,6 +12,14 @@ public class AssemblyManager : MonoBehaviour
 
     public GameObject startPanel;
     public GameObject instructionPanel;
+    public GameObject inspectionPanel;
+
+    public GameObject startScanButton;
+    public GameObject continueButton;
+
+    public TMP_Text inspectionStatusText;
+
+    public GameObject gear;
 
     public ToolHighlighter socketWrench;
     public ToolHighlighter screwdriver;
@@ -53,14 +61,32 @@ public class AssemblyManager : MonoBehaviour
         instructionFader = instructionPanel.GetComponent<CanvasGroupFader>();
 
         instructionPanel.SetActive(false);
+        inspectionPanel.SetActive(false);
+
+        gear.SetActive(false);
+
+        continueButton.SetActive(false);
+        startScanButton.SetActive(true);
+
+        inspectionStatusText.text = "Status\n\nWaiting for scan...";
+
         startPanel.SetActive(true);
 
         startFader.FadeIn();
     }
 
-    public void NextStep() {
-        if (currentStep < steps.Length - 1) {
+    public void NextStep()
+    {
+        if (currentStep < steps.Length - 1)
+        {
             currentStep++;
+
+            if (currentStep == 6)
+            {
+                ShowInspection();
+                return;
+            }
+
             UpdateUI();
         }
     }
@@ -150,5 +176,58 @@ public class AssemblyManager : MonoBehaviour
                 socketWrench.Highlight();
                 break;
         }
+    }
+
+    public void StartAIScan()
+    {
+        StartCoroutine(GearScanRoutine());
+    }
+
+    IEnumerator GearScanRoutine()
+    {
+        startScanButton.SetActive(false);
+
+        inspectionStatusText.text =
+            "Scanning Gear...\n\nAnalyzing wear pattern...";
+
+        float timer = 0f;
+        while (timer < 3f)
+        {
+            timer += Time.deltaTime;
+            gear.transform.Rotate(0, 80f * Time.deltaTime, 0);
+            yield return null;
+        }
+
+        inspectionStatusText.text =
+            "AI INSPECTION REPORT\n\n" +
+            "Component : Oil Pump Gear\n" +
+            "Status : FAULT DETECTED\n" +
+            "Fault : Gear Tooth Wear\n" +
+            "Confidence : 98%\n" +
+            "Recommendation : Replace Gear";
+
+        continueButton.SetActive(true);
+    }
+
+    void ShowInspection()
+    {
+        instructionPanel.SetActive(false);
+        inspectionPanel.SetActive(true);
+        gear.SetActive(true);
+
+        inspectionStatusText.text =
+            "AI Inspection Required\n\nPress START AI SCAN to begin.";
+
+        startScanButton.SetActive(true);
+        continueButton.SetActive(false);
+    }
+
+    public void ContinueInspection()
+    {
+        inspectionPanel.SetActive(false);
+        gear.SetActive(false);
+        instructionPanel.SetActive(true);
+
+        UpdateUI();
     }
 }
