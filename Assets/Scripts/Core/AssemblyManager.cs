@@ -10,21 +10,36 @@ public class AssemblyManager : MonoBehaviour {
 
     public ToolHighlighter socketWrench;
     public ToolHighlighter screwdriver;
-    public ToolHighlighter gearPuller;
+    public ToolHighlighter pliers;
+    public ToolHighlighter paperTowel;
+    public ToolHighlighter feelerGauge;
+    public ToolHighlighter vernierCalliper;
     public ToolHighlighter flashlight;
+    public ToolHighlighter greaseCan;
 
     private int currentStep = 0;
 
-    string[] steps = {
-        "Instruction:\nRemove Cover Bolts\n\nTool:\nSocket Wrench\n\nTool Size:\n13 mm",
+    string[] steps =
+    {
+        "Instruction:\nClean the exterior of the oil pump before dismantling.\n\nTool:\nPaper Towel\n\nTool Size:\n-",
 
-        "Instruction:\nRemove Front Cover\n\nTool:\nFlat Screwdriver\n\nTool Size:\nMedium",
+        "Instruction:\nRemove the oil pump cover bolts.\n\nTool:\nSocket Wrench\n\nTool Size:\n13 mm",
 
-        "Instruction:\nRemove Gear\n\nTool:\nGear Puller\n\nTool Size:\nSmall",
+        "Instruction:\nCarefully lift the oil pump cover without damaging the gasket.\n\nTool:\nFlat Screwdriver\n\nTool Size:\nMedium",
 
-        "Instruction:\nInspect Bearings\n\nTool:\nFlashlight\n\nTool Size:\n-",
+        "Instruction:\nRemove the pressure relief valve spring and plunger.\n\nTool:\nNeedle Nose Pliers\n\nTool Size:\nStandard",
 
-        "Instruction:\nReassemble Oil Pump\n\nTool:\nSocket Wrench\n\nTool Size:\n13 mm"
+        "Instruction:\nMeasure the gear end clearance.\n\nTool:\nFeeler Gauge\n\nTool Size:\n0.05–1.00 mm",
+
+        "Instruction:\nMeasure the inner and outer gear thickness.\n\nTool:\nVernier Caliper\n\nTool Size:\n0–150 mm",
+
+        "Instruction:\nInspect the gear teeth and pump housing for wear or scoring.\n\nTool:\nFlashlight\n\nTool Size:\n-",
+
+        "Instruction:\nApply fresh grease to the gears before reassembly.\n\nTool:\nGrease Can\n\nTool Size:\n-",
+
+        "Instruction:\nReassemble the oil pump and tighten the cover bolts.\n\nTool:\nSocket Wrench\n\nTool Size:\n13 mm",
+
+        "Oil Pump Overhaul Completed Successfully!\n\nThe oil pump has been dismantled, inspected, measured, lubricated, and reassembled successfully."
     };
 
     void Start()
@@ -53,8 +68,12 @@ public class AssemblyManager : MonoBehaviour {
     {
         socketWrench.RemoveHighlight();
         screwdriver.RemoveHighlight();
-        gearPuller.RemoveHighlight();
+        pliers.RemoveHighlight();
+        paperTowel.RemoveHighlight();
+        feelerGauge.RemoveHighlight();
+        vernierCalliper.RemoveHighlight();
         flashlight.RemoveHighlight();
+        greaseCan.RemoveHighlight();
     }
 
     void UpdateUI()
@@ -64,25 +83,41 @@ public class AssemblyManager : MonoBehaviour {
 
         ResetHighlights();
 
-        switch (currentStep)
+        switch(currentStep)
         {
             case 0:
-                socketWrench.Highlight();
+                paperTowel.Highlight();
                 break;
 
             case 1:
-                screwdriver.Highlight();
+                socketWrench.Highlight();
                 break;
 
             case 2:
-                gearPuller.Highlight();
+                screwdriver.Highlight();
                 break;
 
             case 3:
-                flashlight.Highlight();
+                pliers.Highlight();
                 break;
 
             case 4:
+                feelerGauge.Highlight();
+                break;
+
+            case 5:
+                vernierCalliper.Highlight();
+                break;
+
+            case 6:
+                flashlight.Highlight();
+                break;
+
+            case 7:
+                greaseCan.Highlight();
+                break;
+
+            case 8:
                 socketWrench.Highlight();
                 break;
         }

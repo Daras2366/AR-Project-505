@@ -11,31 +11,37 @@ public class SuperchargerAssemblyManager : MonoBehaviour
 
     public ToolHighlighter screwdriver;
     public ToolHighlighter spanner;
-    public ToolHighlighter wrench;
-    public ToolHighlighter hammer;
+    public ToolHighlighter mallet;
     public ToolHighlighter paperTowel;
     public ToolHighlighter pliers;
     public ToolHighlighter vernierCalliper;
+    public ToolHighlighter feelerGauge;
+    public ToolHighlighter magnifyingGlass;
+    public ToolHighlighter greaseCan;
 
     private int currentStep = 0;
 
     string[] steps =
     {
-        "Instruction:\nClean the exterior of the supercharger using a paper towel.\n\nTool:\nPaper Towel\n\nTool Size:\n-",
+        "Instruction:\nClean the exterior of the supercharger before dismantling.\n\nTool:\nPaper Towel\n\nTool Size:\n-",
 
         "Instruction:\nRemove the mounting bolts securing the supercharger.\n\nTool:\nSpanner\n\nTool Size:\n14 mm",
 
-        "Instruction:\nDetach the supercharger from the engine carefully.\n\nTool:\nWrench\n\nTool Size:\n14 mm",
+        "Instruction:\nSeparate the housing carefully without damaging the mating surfaces.\n\nTool:\nSoft Mallet\n\nTool Size:\nSmall",
 
-        "Instruction:\nRemove the inspection cover.\n\nTool:\nFlat Screwdriver\n\nTool Size:\nMedium",
+        "Instruction:\nRemove the rotor retaining clips.\n\nTool:\nNeedle Nose Pliers\n\nTool Size:\nStandard",
 
-        "Instruction:\nRemove retaining clips and seals.\n\nTool:\nNeedle Nose Pliers\n\nTool Size:\nStandard",
+        "Instruction:\nInspect the rotor blades for cracks, chips, or wear.\n\nTool:\nMagnifying Glass\n\nTool Size:\n-",
 
-        "Instruction:\nGently tap the housing to loosen stuck components.\n\nTool:\nSoft Hammer\n\nTool Size:\nSmall",
+        "Instruction:\nMeasure the rotor shaft diameter.\n\nTool:\nVernier Caliper\n\nTool Size:\n0–150 mm",
 
-        "Instruction:\nMeasure rotor shaft dimensions and bearing clearance.\n\nTool:\nVernier Caliper\n\nTool Size:\n0–150 mm",
+        "Instruction:\nMeasure the rotor-to-housing clearance.\n\nTool:\nFeeler Gauge\n\nTool Size:\n0.05–1.00 mm",
 
-        "Supercharger Overhaul Completed Successfully!\n\nThe supercharger has been cleaned, dismantled, inspected, measured, and is ready for installation."
+        "Instruction:\nApply fresh grease to the rotor bearings before assembly.\n\nTool:\nGrease Can\n\nTool Size:\n-",
+
+        "Instruction:\nReinstall the inspection cover and complete assembly.\n\nTool:\nFlat Screwdriver\n\nTool Size:\nMedium",
+
+        "Supercharger Overhaul Completed Successfully!\n\nThe housing, rotor, bearings, and clearances have been inspected and the supercharger has been reassembled successfully."
     };
 
     void Start()
@@ -75,11 +81,13 @@ public class SuperchargerAssemblyManager : MonoBehaviour
     {
         screwdriver.RemoveHighlight();
         spanner.RemoveHighlight();
-        wrench.RemoveHighlight();
-        hammer.RemoveHighlight();
+        mallet.RemoveHighlight();
         paperTowel.RemoveHighlight();
         pliers.RemoveHighlight();
         vernierCalliper.RemoveHighlight();
+        feelerGauge.RemoveHighlight();
+        magnifyingGlass.RemoveHighlight();
+        greaseCan.RemoveHighlight();
     }
 
     void UpdateUI()
@@ -100,23 +108,31 @@ public class SuperchargerAssemblyManager : MonoBehaviour
                 break;
 
             case 2:
-                wrench.Highlight();
+                mallet.Highlight();
                 break;
 
             case 3:
-                screwdriver.Highlight();
-                break;
-
-            case 4:
                 pliers.Highlight();
                 break;
 
+            case 4:
+                magnifyingGlass.Highlight();
+                break;
+
             case 5:
-                hammer.Highlight();
+                vernierCalliper.Highlight();
                 break;
 
             case 6:
-                vernierCalliper.Highlight();
+                feelerGauge.Highlight();
+                break;
+
+            case 7:
+                greaseCan.Highlight();
+                break;
+
+            case 8:
+                screwdriver.Highlight();
                 break;
         }
     }

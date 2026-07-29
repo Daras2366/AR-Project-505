@@ -3,7 +3,12 @@ guid: 25736cfaf003e5e49964ca9778c19241
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ratchet_wrench
+    second: {fileID: 2100000, guid: 4325b66a0d5b3c442b73eded04acf81b, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
